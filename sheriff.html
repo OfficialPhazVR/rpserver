@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheriff's Office Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="badge">&#9670;</span>
+        Department Portal
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="staff.html">Staff</a>
+        <a href="sheriff.html" class="active">Sheriff's Office</a>
+        <a href="secret-service.html">Secret Service</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <div class="form-header">
+      <div class="dept-tag">&#11014; Sheriff's Office</div>
+      <h1>Sheriff's Office Application</h1>
+      <div class="desc">
+        Thank you for your interest in joining the Sheriff's Office. The Sheriff's Office is a professional law enforcement department that focuses on realistic roleplay, teamwork, and protecting the community.<br><br>
+        <strong>Requirements before applying:</strong><br>
+        &bull; Must have Police Department experience.<br>
+        &bull; Must be active within the community.<br>
+        &bull; Must show professionalism and maturity.<br>
+        &bull; Must understand server rules and roleplay standards.
+      </div>
+    </div>
+
+    <form id="sheriffForm" novalidate>
+
+      <!-- Applicant Information -->
+      <div class="form-section">
+        <h2>Applicant Information</h2>
+
+        <div class="form-group">
+          <label><span class="num">1.</span> What is your Discord username? <span class="required">*</span></label>
+          <input type="text" name="discord" placeholder="e.g. username#0000" required />
+        </div>
+
+        <div class="form-group">
+          <label>What email should receive your application result? <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">2.</span> What is your in-game username? <span class="required">*</span></label>
+          <input type="text" name="ingame" placeholder="Your in-game name" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">3.</span> How old are you? <span class="required">*</span></label>
+          <input type="text" name="age" placeholder="Your age" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">4.</span> How long have you been in the server/community? <span class="required">*</span></label>
+          <input type="text" name="communityTime" placeholder="e.g. 3 months, 1 year" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">5.</span> What department are you currently in? <span class="required">*</span></label>
+          <input type="text" name="currentDept" placeholder="e.g. Police Department" required />
+        </div>
+      </div>
+
+      <!-- Police Experience -->
+      <div class="form-section">
+        <h2>Police Experience</h2>
+
+        <div class="form-group">
+          <label><span class="num">6.</span> How long have you been part of the Police Department? <span class="required">*</span></label>
+          <input type="text" name="pdTime" placeholder="e.g. 2 months" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">7.</span> What rank are you currently in the Police Department? <span class="required">*</span></label>
+          <input type="text" name="pdRank" placeholder="Your current rank" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">8.</span> Describe your experience as a police officer. <span class="required">*</span></label>
+          <textarea name="pdExp" placeholder="Describe your experience, duties, notable achievements..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">9.</span> Why do you want to transfer to the Sheriff's Office? <span class="required">*</span></label>
+          <textarea name="whyTransfer" placeholder="Explain your reasons for wanting to join the Sheriff's Office..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">10.</span> What makes you a good candidate for the Sheriff's Office? <span class="required">*</span></label>
+          <textarea name="whyGood" placeholder="Describe what qualities make you a strong candidate..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Roleplay Questions -->
+      <div class="form-section">
+        <h2>Roleplay Questions</h2>
+
+        <div class="form-group">
+          <label><span class="num">11.</span> How would you handle a high-risk situation as a Sheriff Deputy? <span class="required">*</span></label>
+          <textarea name="highRisk" placeholder="Walk through how you would respond to a high-risk scenario..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">12.</span> Explain how you would handle a traffic stop that becomes hostile. <span class="required">*</span></label>
+          <textarea name="trafficStop" placeholder="Describe your response step by step..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">13.</span> What does realistic law enforcement roleplay mean to you? <span class="required">*</span></label>
+          <textarea name="rpMeaning" placeholder="Explain what realistic LE roleplay means to you..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">14.</span> How would you work with other departments during an emergency? <span class="required">*</span></label>
+          <textarea name="deptCoord" placeholder="Describe inter-department coordination during an emergency..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Activity & Professionalism -->
+      <div class="form-section">
+        <h2>Activity &amp; Professionalism</h2>
+
+        <div class="form-group">
+          <label><span class="num">15.</span> How active can you be as a Sheriff Deputy? <span class="required">*</span></label>
+          <textarea name="activity" placeholder="Describe your expected activity level..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">16.</span> Have you ever received warnings or punishments in the community? If yes, explain. <span class="required">*</span></label>
+          <textarea name="warnings" placeholder="List any warnings/punishments or write 'None'..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">17.</span> Do you understand that the Sheriff's Office follows a chain of command? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="chainCmd" value="Yes" required /> Yes</label>
+            <label><input type="radio" name="chainCmd" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">18.</span> Do you agree to follow all Sheriff's Office rules and procedures? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="agreeRules" value="Yes" required /> Yes</label>
+            <label><input type="radio" name="agreeRules" value="No" /> No</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Questions -->
+      <div class="form-section">
+        <h2>Final Questions</h2>
+
+        <div class="form-group">
+          <label><span class="num">19.</span> Why should we accept your application? <span class="required">*</span></label>
+          <textarea name="whyAccept" placeholder="Give your closing argument for why you should be accepted..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">20.</span> Is there anything else you would like the Sheriff's Command to know?</label>
+          <textarea name="extra" placeholder="Any additional information (optional)..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit">Submit Application</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>Department Application Portal &mdash; All applications are reviewed by command staff.</p>
+  </footer>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <div class="check">&#10003;</div>
+      <h2>Application Submitted!</h2>
+      <p>Thank you for applying for the Sheriff's Office. Your application will be reviewed by Sheriff's Command. Please remain patient while your application is being processed. Good luck!</p>
+      <button class="btn-back" onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sheriffForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+
+      const requiredRadios = ['chainCmd', 'agreeRules'];
+      for (const name of requiredRadios) {
+        if (!data.get(name)) {
+          alert('Please answer all required questions before submitting.');
+          return;
+        }
+      }
+
+      const answers = {
+        'Discord Username':           data.get('discord') || '',
+        'In-Game Username':           data.get('ingame') || '',
+        'Age':                        data.get('age') || '',
+        'Time in Community':          data.get('communityTime') || '',
+        'Current Department':         data.get('currentDept') || '',
+        'Time in Police Department':  data.get('pdTime') || '',
+        'PD Rank':                    data.get('pdRank') || '',
+        'Police Experience':          data.get('pdExp') || '',
+        'Why Transfer':               data.get('whyTransfer') || '',
+        'Why Good Candidate':         data.get('whyGood') || '',
+        'High-Risk Situation':        data.get('highRisk') || '',
+        'Hostile Traffic Stop':       data.get('trafficStop') || '',
+        'LE Roleplay Meaning':        data.get('rpMeaning') || '',
+        'Dept Coordination':          data.get('deptCoord') || '',
+        'Activity Level':             data.get('activity') || '',
+        'Warnings/Punishments':       data.get('warnings') || '',
+        'Understands Chain of Command': data.get('chainCmd') || '',
+        'Agrees to Rules':            data.get('agreeRules') || '',
+        'Why Accept':                 data.get('whyAccept') || '',
+        'Additional Info':            data.get('extra') || '',
+      };
+
+      answers['Email Address'] = data.get('email') || '';
+      const submitButton = form.querySelector('.btn-submit');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting...';
+
+      try {
+        const response = await fetch('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            department: 'sheriff',
+            email: data.get('email'),
+            discordName: data.get('discord'),
+            ingameName: data.get('ingame'),
+            answers
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Application could not be submitted.');
+        document.getElementById('successOverlay').classList.add('show');
+      } catch (error) {
+        alert(error.message || 'Application could not be submitted. Please try again.');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Application';
+      }
+    });
+  </script>
+
+</body>
+</html>

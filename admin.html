@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Department Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="badge">&#9670;</span>
+        Department Portal
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="staff.html">Staff</a>
+        <a href="sheriff.html">Sheriff's Office</a>
+        <a href="secret-service.html">Secret Service</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== AUTH GATE ===================== -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="lock-icon">&#128274;</div>
+      <h1>Admin Access</h1>
+      <p>Enter the admin code to access the application dashboard.</p>
+      <div class="auth-input-wrap">
+        <input
+          type="password"
+          id="codeInput"
+          placeholder="&#9679;&#9679;&#9679;&#9679;"
+          maxlength="10"
+          autocomplete="off"
+        />
+        <span class="auth-error" id="authError">Unable to unlock. Please try again.</span>
+        <button class="btn-unlock" onclick="checkCode()">Unlock Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADMIN PANEL ===================== -->
+  <div class="admin-panel" id="adminPanel">
+
+    <div class="admin-inner">
+
+      <div class="admin-toolbar">
+        <div>
+          <h1>&#128196; Application Dashboard</h1>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">Review and manage all department applications.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn-sm" onclick="clearAll()" style="border-color:var(--red);color:var(--red);">Clear All</button>
+          <button class="btn-sm" onclick="lockPanel()">Lock</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar" id="statsBar"></div>
+
+      <!-- Tabs -->
+      <div class="tab-bar" id="tabBar" style="margin-bottom:20px;">
+        <button class="tab-btn active" data-dept="all" onclick="switchTab('all', this)">All <span class="count" id="cnt-all">0</span></button>
+        <button class="tab-btn" data-dept="staff" onclick="switchTab('staff', this)">&#128101; Staff <span class="count" id="cnt-staff">0</span></button>
+        <button class="tab-btn" data-dept="sheriff" onclick="switchTab('sheriff', this)">&#11014; Sheriff's Office <span class="count" id="cnt-sheriff">0</span></button>
+        <button class="tab-btn" data-dept="secretService" onclick="switchTab('secretService', this)">&#128274; Secret Service <span class="count" id="cnt-ss">0</span></button>
+      </div>
+
+      <!-- Applications list -->
+      <div id="appsList" class="apps-list"></div>
+
+    </div>
+  </div>
+
+  <!-- ===================== VIEW MODAL ===================== -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Application</h2>
+        </div>
+        <button class="close-btn" onclick="closeModal()">&#10005;</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-answers" id="modalAnswers"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Department Application Portal &mdash; Admin Panel</p>
+  </footer>
+
+  <script>
+    let currentDept = 'all';
+    let viewingId = null;
+    let adminCode = sessionStorage.getItem('adminCode') || '';
+    let applications = [];
+
+    async function api(path = '', options = {}) {
+      const response = await fetch(`/api/applications${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-code': adminCode,
+          ...(options.headers || {})
+        }
+      });
+      const result = response.status === 204 ? null : await response.json();
+      if (!response.ok) throw new Error(result?.error || 'Request failed.');
+      return result;
+    }
+
+    async function checkCode() {
+      adminCode = document.getElementById('codeInput').value.trim();
+      try {
+        await loadApplications();
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('show');
+        sessionStorage.setItem('adminCode', adminCode);
+        renderAll();
+      } catch (error) {
+        adminCode = '';
+        document.getElementById('authError').textContent = error.message;
+        document.getElementById('authError').classList.add('show');
+        document.getElementById('codeInput').value = '';
+        document.getElementById('codeInput').focus();
+      }
+    }
+
+    document.getElementById('codeInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkCode();
+      document.getElementById('authError').classList.remove('show');
+    });
+
+    function lockPanel() {
+      sessionStorage.removeItem('adminCode');
+      adminCode = '';
+      applications = [];
+      document.getElementById('adminPanel').classList.remove('show');
+      document.getElementById('authGate').style.display = '';
+      document.getElementById('codeInput').value = '';
+    }
+
+    async function loadApplications() {
+      const result = await api();
+      applications = result.applications;
+    }
+
+    function deptLabel(dept) {
+      return { staff: 'Staff Team', sheriff: "Sheriff's Office", secretService: 'Secret Service' }[dept] || dept;
+    }
+
+    function deptIcon(dept) {
+      return { staff: '&#128101;', sheriff: '&#11014;', secretService: '&#128274;' }[dept] || '';
+    }
+
+    function renderAll() {
+      const total = applications.length;
+      const pending = applications.filter(a => a.status === 'pending').length;
+      const accepted = applications.filter(a => a.status === 'accepted').length;
+      const denied = applications.filter(a => a.status === 'denied').length;
+
+      document.getElementById('cnt-all').textContent    = total;
+      document.getElementById('cnt-staff').textContent  = applications.filter(a => a.dept === 'staff').length;
+      document.getElementById('cnt-sheriff').textContent= applications.filter(a => a.dept === 'sheriff').length;
+      document.getElementById('cnt-ss').textContent     = applications.filter(a => a.dept === 'secretService').length;
+
+      // stats bar
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat-card total">
+          <div class="stat-label">Total Applications</div>
+          <div class="stat-value">${total}</div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-label">Pending Review</div>
+          <div class="stat-value">${pending}</div>
+        </div>
+        <div class="stat-card accepted">
+          <div class="stat-label">Accepted</div>
+          <div class="stat-value">${accepted}</div>
+        </div>
+        <div class="stat-card denied">
+          <div class="stat-label">Denied</div>
+          <div class="stat-value">${denied}</div>
+        </div>
+      `;
+
+      const filtered = currentDept === 'all' ? applications : applications.filter(a => a.dept === currentDept);
+
+      const list = document.getElementById('appsList');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">&#128196;</div>
+            <p>No applications found${currentDept !== 'all' ? ' for this department' : ''}.</p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(app => `
+        <div class="app-row" id="row-${app.id}">
+          <div class="app-meta">
+            <div class="app-name">${escHtml(app.name)} ${app.ingame ? '<span style="color:var(--text-muted);font-weight:400;">(' + escHtml(app.ingame) + ')</span>' : ''}</div>
+            <div class="app-info">
+              <span>${deptIcon(app.dept)} ${deptLabel(app.dept)}</span>
+              &nbsp;&bull;&nbsp;
+              <span>${formatDate(app.timestamp)}</span>
+            </div>
+          </div>
+          <span class="status-badge ${app.status}">${statusDot(app.status)} ${cap(app.status)}</span>
+          <div class="app-actions">
+            <button class="btn-sm view"   onclick="viewApp('${app.id}','${app.dept}')">View</button>
+            <button class="btn-sm accept" onclick="setStatus('${app.id}','${app.dept}','accepted')">Accept</button>
+            <button class="btn-sm deny"   onclick="setStatus('${app.id}','${app.dept}','denied')">Deny</button>
+            <button class="btn-sm delete" onclick="deleteApp('${app.id}','${app.dept}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function statusDot(s) {
+      return { pending: '&#9679;', accepted: '&#10003;', denied: '&#10005;' }[s] || '';
+    }
+
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+    }
+
+    function formatDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? escHtml(value) : escHtml(date.toLocaleString());
+    }
+
+    /* ---- Tab ---- */
+    function switchTab(dept, btn) {
+      currentDept = dept;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAll();
+    }
+
+    async function setStatus(id, dept, status) {
+      if ((status === 'accepted' || status === 'denied') &&
+          !confirm(`Set this application to ${status} and email the applicant?`)) return;
+      try {
+        await api(`/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+        const application = applications.find(app => app.id === id);
+        if (application) application.status = status;
+        renderAll();
+        if (viewingId === id) updateModalStatus(status);
+        if (status === 'accepted' || status === 'denied') {
+          alert(`Application ${status}. The applicant email was sent.`);
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function deleteApp(id, dept) {
+      if (!confirm('Delete this application? This cannot be undone.')) return;
+      try {
+        await api(`/${id}`, { method: 'DELETE' });
+        applications = applications.filter(app => app.id !== id);
+        renderAll();
+        if (viewingId === id) closeModal();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function clearAll() {
+      if (!confirm('Delete ALL applications? This cannot be undone.')) return;
+      try {
+        await api('', { method: 'DELETE' });
+        applications = [];
+        renderAll();
+        closeModal();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function viewApp(id, dept) {
+      const app = applications.find(application => application.id === id);
+      if (!app) return;
+      viewingId = id;
+
+      document.getElementById('modalTitle').innerHTML =
+        `${deptIcon(dept)} ${escHtml(app.name)}`;
+
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="meta-chip">${deptLabel(dept)}</span>
+        <span class="meta-chip">${formatDate(app.timestamp)}</span>
+        <span class="meta-chip">${escHtml(app.email)}</span>
+        <span class="status-badge ${app.status}" id="modalStatusBadge">${statusDot(app.status)} ${cap(app.status)}</span>
+      `;
+
+      const answersHtml = Object.entries(app.answers || {}).map(([q, a]) => `
+        <div class="answer-block">
+          <div class="q">${escHtml(q)}</div>
+          <div class="a">${escHtml(a) || '<span style="color:var(--text-muted);font-style:italic">No answer provided</span>'}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modalAnswers').innerHTML = answersHtml;
+
+      document.getElementById('modalFooter').innerHTML = `
+        <button class="btn-sm accept" onclick="setStatus('${id}','${dept}','accepted')">Accept</button>
+        <button class="btn-sm deny"   onclick="setStatus('${id}','${dept}','denied')">Deny</button>
+        <button class="btn-sm"        onclick="setStatus('${id}','${dept}','pending')">Set Pending</button>
+        <button class="btn-sm delete" onclick="deleteApp('${id}','${dept}')">Delete</button>
+        <button class="btn-sm"        onclick="closeModal()">Close</button>
+      `;
+
+      document.getElementById('viewModal').classList.add('show');
+    }
+
+    function updateModalStatus(status) {
+      const badge = document.getElementById('modalStatusBadge');
+      if (badge) {
+        badge.className = `status-badge ${status}`;
+        badge.innerHTML = `${statusDot(status)} ${cap(status)}`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('viewModal').classList.remove('show');
+      viewingId = null;
+    }
+
+    document.getElementById('viewModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    async function restoreSession() {
+      if (!adminCode) return;
+      try {
+        await loadApplications();
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('show');
+        renderAll();
+      } catch {
+        lockPanel();
+      }
+    }
+
+    restoreSession();
+
+    setInterval(async () => {
+      if (!document.getElementById('adminPanel').classList.contains('show')) return;
+      try {
+        await loadApplications();
+        renderAll();
+      } catch (error) {
+        console.error(error);
+      }
+    }, 30000);
+  </script>
+
+</body>
+</html>

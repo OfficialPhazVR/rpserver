@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Team Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="badge">&#9670;</span>
+        Department Portal
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="staff.html" class="active">Staff</a>
+        <a href="sheriff.html">Sheriff's Office</a>
+        <a href="secret-service.html">Secret Service</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <div class="form-header">
+      <div class="dept-tag">&#128101; Staff Team</div>
+      <h1>Staff Team Application</h1>
+      <div class="desc">
+        Thank you for your interest in joining the Staff Team. Staff members help manage the community, enforce rules, assist players, and keep the server organized.<br><br>
+        <strong>Important:</strong> Staff members are not in roleplay while on duty and must remain professional, fair, and unbiased at all times.
+      </div>
+    </div>
+
+    <form id="staffForm" novalidate>
+
+      <!-- Applicant Information -->
+      <div class="form-section">
+        <h2>Applicant Information</h2>
+
+        <div class="form-group">
+          <label><span class="num">1.</span> What is your Discord username? <span class="required">*</span></label>
+          <input type="text" name="discord" placeholder="e.g. username#0000" required />
+        </div>
+
+        <div class="form-group">
+          <label>What email should receive your application result? <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">2.</span> What is your in-game username? <span class="required">*</span></label>
+          <input type="text" name="ingame" placeholder="Your in-game name" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">3.</span> How old are you? <span class="required">*</span></label>
+          <input type="text" name="age" placeholder="Your age" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">4.</span> What timezone are you in? <span class="required">*</span></label>
+          <input type="text" name="timezone" placeholder="e.g. EST, PST, GMT+1" required />
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">5.</span> How long have you been part of the community? <span class="required">*</span></label>
+          <input type="text" name="communityTime" placeholder="e.g. 3 months, 1 year" required />
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="form-section">
+        <h2>Experience</h2>
+
+        <div class="form-group">
+          <label><span class="num">6.</span> Do you have any previous staff experience? If yes, explain. <span class="required">*</span></label>
+          <textarea name="staffExp" placeholder="Describe any previous staff experience, or write 'No'..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">7.</span> Have you ever moderated a Discord server or game community before? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="modExp" value="Yes" required /> Yes</label>
+            <label><input type="radio" name="modExp" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">8.</span> What skills make you a good staff member? <span class="required">*</span></label>
+          <textarea name="skills" placeholder="Describe your relevant skills..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Situations -->
+      <div class="form-section">
+        <h2>Situations</h2>
+
+        <div class="form-group">
+          <label><span class="num">9.</span> A player is breaking rules but they are your friend. What do you do? <span class="required">*</span></label>
+          <textarea name="situation1" placeholder="Explain how you would handle this situation..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">10.</span> Two players are arguing and both are blaming each other. How would you handle it? <span class="required">*</span></label>
+          <textarea name="situation2" placeholder="Explain how you would handle this situation..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">11.</span> A player is angry about a punishment they received. How would you respond? <span class="required">*</span></label>
+          <textarea name="situation3" placeholder="Explain how you would handle this situation..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">12.</span> Someone is disrespecting staff members. What action would you take? <span class="required">*</span></label>
+          <textarea name="situation4" placeholder="Explain what actions you would take..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="form-section">
+        <h2>Availability</h2>
+
+        <div class="form-group">
+          <label><span class="num">13.</span> How active can you be as staff? <span class="required">*</span></label>
+          <textarea name="activity" placeholder="Describe how active you can be (hours per day/week)..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">14.</span> What times are you usually available? <span class="required">*</span></label>
+          <textarea name="availTimes" placeholder="e.g. Weekdays 5pm-10pm EST, Weekends all day..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Agreement -->
+      <div class="form-section">
+        <h2>Agreement</h2>
+
+        <div class="form-group">
+          <label><span class="num">15.</span> Do you understand that staff members are not part of roleplay while on duty? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="understand" value="Yes" required /> Yes</label>
+            <label><input type="radio" name="understand" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">16.</span> Do you agree to follow staff rules and remain professional? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="agree" value="Yes" required /> Yes</label>
+            <label><input type="radio" name="agree" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="num">17.</span> Why should we choose you over other applicants? <span class="required">*</span></label>
+          <textarea name="whyYou" placeholder="Tell us why you stand out..." required></textarea>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit">Submit Application</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>Department Application Portal &mdash; All applications are reviewed by command staff.</p>
+  </footer>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <div class="check">&#10003;</div>
+      <h2>Application Submitted!</h2>
+      <p>Thank you for applying to the Staff Team. Your application has been received and will be reviewed by staff leadership. Please be patient while it is being processed.</p>
+      <button class="btn-back" onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('staffForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+
+      // Collect answers
+      const answers = {};
+      const labels = {
+        discord:      'Discord Username',
+        ingame:       'In-Game Username',
+        age:          'Age',
+        timezone:     'Timezone',
+        communityTime:'Time in Community',
+        staffExp:     'Previous Staff Experience',
+        modExp:       'Moderated Before?',
+        skills:       'Skills',
+        situation1:   'Friend Breaking Rules',
+        situation2:   'Two Players Arguing',
+        situation3:   'Angry Player',
+        situation4:   'Staff Disrespect',
+        activity:     'Activity Level',
+        availTimes:   'Available Times',
+        understand:   'Understands Off-Duty RP Rule',
+        agree:        'Agrees to Follow Rules',
+        whyYou:       'Why Should We Choose You',
+      };
+
+      for (const [key, label] of Object.entries(labels)) {
+        answers[label] = data.get(key) || '';
+      }
+
+      // Validate radio groups
+      const requiredRadios = ['modExp', 'understand', 'agree'];
+      for (const name of requiredRadios) {
+        if (!data.get(name)) {
+          alert('Please answer all required questions before submitting.');
+          return;
+        }
+      }
+
+      answers['Email Address'] = data.get('email') || '';
+      const submitButton = form.querySelector('.btn-submit');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting...';
+
+      try {
+        const response = await fetch('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            department: 'staff',
+            email: data.get('email'),
+            discordName: data.get('discord'),
+            ingameName: data.get('ingame'),
+            answers
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Application could not be submitted.');
+        document.getElementById('successOverlay').classList.add('show');
+      } catch (error) {
+        alert(error.message || 'Application could not be submitted. Please try again.');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Application';
+      }
+    });
+  </script>
+
+</body>
+</html>
